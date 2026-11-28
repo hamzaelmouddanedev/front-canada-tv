@@ -1,6 +1,7 @@
 "use server";
 
 import { client } from "@/lib/sanity/client";
+import { isCurrency } from "@/lib/currency";
 import { DEFAULT_LOCALE, getDict, isLocale } from "@/lib/i18n";
 import { formatPhone } from "@/lib/phone";
 
@@ -43,6 +44,7 @@ export async function createOrder(_prev: FormState, form: FormData): Promise<For
   const phone = phoneField(form);
   const email = field(form, "email");
   const planId = field(form, "planId", 100);
+  const currency = field(form, "currency", 10);
 
   if (hasPhone(form) && !phone) return { status: "error", message: ui.form.invalidPhone };
   const invalid = validateContact(ui, fullname, phone, email);
@@ -57,6 +59,7 @@ export async function createOrder(_prev: FormState, form: FormData): Promise<For
       fullname,
       phone,
       email,
+      ...(isCurrency(currency) ? { currency } : {}),
       ...(plan ? { plan: { _type: "reference", _ref: plan._id } } : {}),
     });
     return { status: "success", message: ui.order.success };

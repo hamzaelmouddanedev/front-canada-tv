@@ -1,19 +1,49 @@
 @import "tailwindcss";
 
-/* Design tokens. Colour system: four palettes (see :root gradients below).
-   - Generic gradient  scarlet → ruby → orchid → amethyst → cobalt → deep: the page spectrum (bg-flow).
-   - Matching gradient flamingo → magenta → periwinkle → azure → cerulean: highlights (bg-vivid, text-vivid).
-   - Spot palette      peach, cream, lagoon: small accents and decorative details.
-   - Twisted spot      lagoon, ice, harbor: secondary surfaces, borders, supporting UI. */
+/* ============================================================================
+   Theme. Every colour on the site comes from this block.
+   Palettes (fixed in both themes):
+   - Generic gradient   sky → aqua → turquoise → mint → spring → lemon: primary identity, CTAs (bg-spectrum, bg-cta).
+   - Matching gradient  sky → cornflower → periwinkle → lavender → plum → mulberry: cards, featured, hovers (bg-vivid, border-vivid).
+   - Spot palette       amber, cream, sand: badges, labels, small details.
+   Semantic tokens (bg, fg, muted, surface, accent, accent-2, warm, danger, tint, line) switch with
+   <html data-theme="dark|light">, set before paint by the inline script in app/[lang]/layout.tsx.
+   Use the `light:` / `dark:` variants for the rare per-theme exception.
+   ============================================================================ */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
   --nav-h: 72px;
   color-scheme: dark;
 
-  --gradient-spectrum: linear-gradient(120deg, #ff0000 0%, #ee005f 20%, #b62a8f 40%, #6d4b9a 60%, #325082 80%, #2f4858 100%);
-  --gradient-vivid: linear-gradient(120deg, #ff006f 0%, #dc00c9 25%, #4a62ff 50%, #0082ff 75%, #008be4 100%);
-  /* Bridge between both palettes; every stop keeps white text above 4.3:1, so it carries buttons/badges. */
-  --gradient-cta: linear-gradient(120deg, #ee005f 0%, #b62a8f 35%, #6d4b9a 70%, #4a62ff 100%);
-  --gradient-spot: linear-gradient(90deg, #e8a392, #5ab7d4);
+  --gradient-spectrum: linear-gradient(120deg, #8ad2f5 0%, #64e2f4 20%, #59efe0 40%, #7ff8bd 60%, #b8fc93 80%, #f9f871 100%);
+  --gradient-vivid: linear-gradient(120deg, #8ad2f5 0%, #84b7e9 20%, #8a9ad6 40%, #947cba 60%, #9b5d95 80%, #983f6a 100%);
+  /* Buttons/badges: the generic gradient. Every stop keeps --color-ink text above 10:1. */
+  --gradient-cta: linear-gradient(120deg, #8ad2f5 0%, #64e2f4 25%, #59efe0 50%, #7ff8bd 75%, #b8fc93 100%);
+  /* Gradient text: the generic gradient reads on dark; light mode swaps in the deep half of the matching one. */
+  --gradient-text: linear-gradient(120deg, #8ad2f5 0%, #59efe0 40%, #b8fc93 75%, #f9f871 100%);
+  --gradient-spot: linear-gradient(90deg, #e9ad6e, #ffebcd);
+  --gradient-warm: linear-gradient(135deg, #e9ad6e 0%, #ffebcd 35%, #a98b70 70%, #e9ad6e 100%);
+  --wash-strength: 55%;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #ffffff;
+  --color-fg: #1f2329;
+  --color-muted: #5b616b;
+  --color-surface: #fff8ec;
+  --color-tint: #c9a57a;
+  --color-line: #e7dccb;
+  --color-accent: #08717e;
+  --color-accent-2: #983f6a;
+  --color-warm: #944b00;
+  --color-danger: #983f6a;
+  --gradient-text: linear-gradient(120deg, #2f6fa8 0%, #5a63b0 35%, #7b55a0 70%, #983f6a 100%);
+  --gradient-spot: linear-gradient(90deg, #944b00, #7a5b40);
+  --gradient-warm: linear-gradient(135deg, #944b00 0%, #e3b27d 35%, #a98b70 70%, #944b00 100%);
+  --wash-strength: 30%;
 }
 
 @theme inline {
@@ -21,43 +51,54 @@
 }
 
 @theme static {
-  /* Base */
-  --color-bg: #0b0d16;
-  --color-fg: #f4eef1;
-  --color-muted: #b9b6c8;
+  /* Semantic (dark defaults; light overrides above) */
+  --color-bg: #0e1116;
+  --color-fg: #f3f5f7;
+  --color-muted: #a3acb9;
+  /* Opaque fill for cards and behind gradient borders (border-vivid). */
+  --color-surface: #161b23;
+  /* Soft tint for translucent card backgrounds (bg-tint/10). */
+  --color-tint: #84b7e9;
+  --color-line: #262d38;
+  /* Links, icons, focus rings, active states. */
+  --color-accent: #64e2f4;
+  /* Secondary accent (matching gradient). */
+  --color-accent-2: #b39ddb;
+  /* Warm spot accent: prices, small badges. */
+  --color-warm: #e9ad6e;
+  --color-danger: #e58fb6;
+  /* Text on gradient fills (bg-cta, bg-spectrum): dark in both themes. */
+  --color-ink: #0b1a22;
 
   /* Generic gradient */
-  --color-scarlet: #ff0000;
-  --color-ruby: #ee005f;
-  --color-orchid: #b62a8f;
-  --color-amethyst: #6d4b9a;
-  --color-cobalt: #325082;
-  --color-deep: #2f4858;
+  --color-sky: #8ad2f5;
+  --color-aqua: #64e2f4;
+  --color-turquoise: #59efe0;
+  --color-mint: #7ff8bd;
+  --color-spring: #b8fc93;
+  --color-lemon: #f9f871;
 
   /* Matching gradient */
-  --color-flamingo: #ff006f;
-  --color-magenta: #dc00c9;
-  --color-periwinkle: #4a62ff;
-  --color-azure: #0082ff;
-  --color-cerulean: #008be4;
+  --color-cornflower: #84b7e9;
+  --color-periwinkle: #8a9ad6;
+  --color-lavender: #947cba;
+  --color-plum: #9b5d95;
+  --color-mulberry: #983f6a;
 
-  /* Spot + twisted spot */
-  --color-peach: #e8a392;
-  --color-cream: #ffe6d9;
-  --color-lagoon: #5ab7d4;
-  --color-ice: #c2f9ff;
-  --color-harbor: #487e91;
+  /* Spot palette */
+  --color-amber: #944b00;
+  --color-cream: #ffebcd;
+  --color-sand: #a98b70;
 
-  /* Page spectrum: each generic stop as a dark tint of bg. main runs flow-0 → flow-5 top to bottom,
-     the footer continues flow-5 → bg, so neighbouring sections always share their boundary colour. */
-  --color-flow-0: color-mix(in oklab, var(--color-scarlet) 14%, var(--color-bg));
-  --color-flow-1: color-mix(in oklab, var(--color-ruby) 14%, var(--color-bg));
-  --color-flow-2: color-mix(in oklab, var(--color-orchid) 15%, var(--color-bg));
-  --color-flow-3: color-mix(in oklab, var(--color-amethyst) 18%, var(--color-bg));
-  --color-flow-4: color-mix(in oklab, var(--color-cobalt) 22%, var(--color-bg));
-  --color-flow-5: color-mix(in oklab, var(--color-deep) 32%, var(--color-bg));
-  /* Opaque fill behind gradient borders (border-vivid). */
-  --color-surface: color-mix(in oklab, var(--color-amethyst) 16%, var(--color-bg));
+  /* Page spectrum: gradient stops as faint tints of bg. main runs flow-0 → flow-5 top to bottom,
+     the footer continues flow-5 → bg, so neighbouring sections always share their boundary colour.
+     They reference --color-bg, so they follow the theme automatically. */
+  --color-flow-0: color-mix(in oklab, var(--color-sky) 10%, var(--color-bg));
+  --color-flow-1: color-mix(in oklab, var(--color-aqua) 9%, var(--color-bg));
+  --color-flow-2: color-mix(in oklab, var(--color-turquoise) 9%, var(--color-bg));
+  --color-flow-3: color-mix(in oklab, var(--color-periwinkle) 12%, var(--color-bg));
+  --color-flow-4: color-mix(in oklab, var(--color-lavender) 13%, var(--color-bg));
+  --color-flow-5: color-mix(in oklab, var(--color-plum) 14%, var(--color-bg));
 
   --animate-pulse-dot: pulse-dot 2s infinite;
   --animate-hue-text: hue-text 12s ease-in-out infinite;
@@ -80,15 +121,15 @@
   }
   @keyframes hue-text {
     0%, 100% { color: var(--color-fg); }
-    25% { color: var(--color-ice); }
-    50% { color: var(--color-peach); }
-    75% { color: var(--color-lagoon); }
+    25% { color: var(--color-accent); }
+    50% { color: var(--color-warm); }
+    75% { color: var(--color-accent-2); }
   }
   @keyframes word-hue {
-    0%, 100% { color: var(--color-flamingo); }
-    25% { color: var(--color-lagoon); }
-    50% { color: var(--color-peach); }
-    75% { color: var(--color-ice); }
+    0%, 100% { color: var(--color-accent); }
+    25% { color: var(--color-accent-2); }
+    50% { color: var(--color-warm); }
+    75% { color: var(--color-fg); }
   }
   @keyframes rainbow-shift {
     0%, 100% { background-position: 0% 50%; }
@@ -125,14 +166,14 @@
 @utility bg-vivid {
   background-image: var(--gradient-vivid);
 }
-/* Buttons/badges: 200% wide so hover can slide toward the cooler end. */
+/* Buttons/badges: 200% wide so hover can slide toward the greener end. Pair with text-ink. */
 @utility bg-cta {
   background-image: var(--gradient-cta);
   background-size: 200% 100%;
   background-position: 0% 50%;
 }
 @utility text-vivid {
-  background-image: var(--gradient-vivid);
+  background-image: var(--gradient-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -151,23 +192,36 @@
     var(--gradient-vivid) border-box;
 }
 
-/* 12-month plan card: 2px gold → peach → flamingo gradient border on a warm fill. */
+/* 12-month plan card: 2px spot-palette (amber → cream → sand) gradient border on a warm fill. */
 @utility border-gold {
   border-color: transparent;
   background:
-    linear-gradient(to bottom, color-mix(in oklab, var(--color-peach) 16%, var(--color-bg)), var(--color-surface)) padding-box,
-    linear-gradient(135deg, #ffd27a 0%, var(--color-peach) 35%, var(--color-flamingo) 70%, #ffd27a 100%) border-box;
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-warm) 12%, var(--color-surface)), var(--color-surface)) padding-box,
+    var(--gradient-warm) border-box;
 }
 
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--color-lagoon);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
   ::selection {
-    background: color-mix(in oklab, var(--color-flamingo) 40%, transparent);
-    color: #fff;
+    background: color-mix(in oklab, var(--color-accent) 35%, transparent);
+    color: var(--color-fg);
   }
+}
+
+/* Theme switch: a cross-fade via the View Transitions API where supported (covers gradients too);
+   otherwise .theme-switching briefly transitions plain colours. Both are set by ThemeToggle. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, fill 0.35s ease, stroke 0.35s ease !important;
 }
 
 /* Hero: paragraph, buttons and stats slide up in sequence (was a GSAP stagger). */
@@ -208,17 +262,18 @@
 
 /* ---- DeviceMockup (home About section): colour tokens, tilt, motion ---- */
 .mockup {
-  --mk-bg: #0b0f1a;
-  --mk-pink: #e11d74;
-  --mk-purple: #6d28d9;
-  --mk-blue: #1e40af;
-  --mk-red: #e11d48;
-  --mk-cyan: #38bdf8;
-  --mk-green: #22c55e;
-  --mk-indigo: #6366f1;
-  --mk-glass: rgba(20, 22, 35, 0.75);
-  --mk-line: rgba(255, 255, 255, 0.08);
-  --mk-grad: linear-gradient(110deg, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%);
+  /* The device is a screen, so it stays dark in both themes; hues come from the shared palettes. */
+  --mk-bg: #0b0f14;
+  --mk-pink: var(--color-plum);
+  --mk-purple: var(--color-lavender);
+  --mk-blue: var(--color-cornflower);
+  --mk-red: var(--color-mulberry);
+  --mk-cyan: var(--color-aqua);
+  --mk-green: var(--color-mint);
+  --mk-indigo: var(--color-periwinkle);
+  --mk-glass: rgb(16 20 27 / 0.78);
+  --mk-line: rgb(255 255 255 / 0.08);
+  --mk-grad: var(--gradient-cta);
 }
 .mockup-tilt {
   transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
@@ -228,7 +283,7 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .mockup-glow {
-  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.08), 0 10px 30px -4px rgb(225 29 116 / 0.6), 0 0 40px -6px rgb(59 130 246 / 0.6);
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.08), 0 10px 30px -4px rgb(89 239 224 / 0.5), 0 0 40px -6px rgb(148 124 186 / 0.6);
 }
 .mockup-progress {
   position: relative;
@@ -281,7 +336,7 @@
 
 /* ---- FeaturesSection: per-card --accent drives every hover style ---- */
 .feature-card {
-  --accent: var(--color-lagoon);
+  --accent: var(--color-accent);
   transition: translate 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
 }
 /* Mouse-following spotlight (--x/--y set by FeaturesGrid). */

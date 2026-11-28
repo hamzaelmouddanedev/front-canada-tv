@@ -2,8 +2,8 @@
 
 import { useLayoutEffect, useRef } from "react";
 
-const CARET = "3px 0 0 var(--color-lagoon)";
-const CARET_EMPTY = "-3px 0 0 var(--color-lagoon)";
+const CARET = "3px 0 0 var(--color-accent)";
+const CARET_EMPTY = "-3px 0 0 var(--color-accent)";
 // type (6s) -> hold (5s) -> erase (5s) -> pause (4s) -> repeat; first run starts after 0.3s.
 const TYPE_MS = 6000;
 const HOLD_MS = 5000;
@@ -74,7 +74,7 @@ export function HeroTitle({ text, className }: { text: string; className?: strin
   }, [text]);
 
   return (
-    <h1 ref={ref} className={`text-white ${className ?? ""}`} aria-label={text}>
+    <h1 ref={ref} className={`text-fg ${className ?? ""}`} aria-label={text}>
       {text.split(" ").map((w, i, arr) => (
         <span
           key={i}

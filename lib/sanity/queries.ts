@@ -38,12 +38,17 @@ export const INFO_SECTIONS_QUERY = `*[_type == "infoSection"] | order(_createdAt
   _id, name, title, text, image, imagePosition
 }`;
 
+// price/oldPrice are { cad, usd }. Plans saved before that were a plain CAD number.
+const PRICES = (f: string) =>
+  `"${f}": select(defined(${f}.cad) || defined(${f}.usd) => ${f} { cad, usd }, defined(${f}) => { "cad": ${f} })`;
+const PRICE_ORDER = `order(coalesce(price.cad, price) asc)`;
+
 const PLAN_FIELDS = `
-  _id, title, shortDescription, description, currency, price, oldPrice,
+  _id, title, shortDescription, description, ${PRICES("price")}, ${PRICES("oldPrice")},
   image, salesCount, "slug": slug.current, ${SEO}
 `;
 
-export const PLANS_QUERY = `*[_type == "plan" && defined(slug.current)] | order(price asc) {
+export const PLANS_QUERY = `*[_type == "plan" && defined(slug.current)] | ${PRICE_ORDER} {
   ${PLAN_FIELDS}
 }`;
 
@@ -82,8 +87,8 @@ export const ROUTE_INDEX_QUERY = `{
   "singletons": *[_type in ["homePage", "aboutPage", "faqPage", "blogPage", "contactInfo"]] {
     _type, _updatedAt, ${INDEXING}
   },
-  "plans": *[_type == "plan" && defined(slug.current)] | order(price asc) {
-    "slug": slug.current, _updatedAt, title, price, currency,
+  "plans": *[_type == "plan" && defined(slug.current)] | ${PRICE_ORDER} {
+    "slug": slug.current, _updatedAt, title, ${PRICES("price")},
     "en": ${HAS("description", "en")}, "fr": ${HAS("description", "fr")}, ${INDEXING}
   },
   "posts": ${PUBLISHED_POSTS} | order(publishedAt desc) {

@@ -16,6 +16,10 @@ export const client = createClient({
   token: process.env.SANITY_API_TOKEN,
   useCdn: false,
   perspective: "published",
+  // Use the platform fetch rather than @sanity/client's default Node transport: that one is a
+  // single module-scoped undici pool, so parallel "use cache" calls (e.g. the layout's
+  // Promise.all) end up awaiting a connection opened by another cache scope, which Next rejects.
+  resolveFetch: () => globalThis.fetch.bind(globalThis),
 });
 
 /** Cached GROQ fetch. Content refreshes hourly, or immediately via the webhook. */

@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { Prices } from "./currency";
 import { getRouteIndexData } from "./data";
 import { LOCALES, localePath, preferredLocale, type Locale } from "./i18n";
 import { siteUrl } from "./sanity/env";
@@ -31,8 +32,7 @@ export type RouteEntry = {
   lastModified?: string;
   changeFrequency: ChangeFrequency;
   priority: number;
-  price?: number;
-  currency?: string;
+  price?: Prices;
   publishedAt?: string;
 };
 
@@ -117,7 +117,6 @@ export async function getRouteIndex(): Promise<RouteEntry[]> {
       changeFrequency: "weekly",
       priority: 0.9,
       price: p.price,
-      currency: p.currency,
     };
   });
 

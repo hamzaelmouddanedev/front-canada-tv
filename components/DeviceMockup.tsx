@@ -305,7 +305,7 @@ export function DeviceMockup({ locale, content = deviceMockupContent[locale], sc
                     onClick={() => setTab(key)}
                     onKeyDown={(e) => onTabKey(e, i)}
                     className={`shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-[0.72rem] font-bold whitespace-nowrap transition-colors duration-300 ${
-                      active ? "bg-(image:--mk-grad) text-white shadow-[0_6px_20px_-6px_var(--mk-pink)]" : "text-white/55 hover:text-white"
+                      active ? "bg-(image:--mk-grad) text-ink shadow-[0_6px_20px_-6px_var(--mk-cyan)]" : "text-white/55 hover:text-white"
                     }`}
                   >
                     {content.tabs[key]}
@@ -371,7 +371,7 @@ export function DeviceMockup({ locale, content = deviceMockupContent[locale], sc
                     type="button"
                     onClick={() => setPlaying((p) => !p)}
                     aria-label={playing ? content.pause : content.play}
-                    className="mockup-glow flex size-14 shrink-0 cursor-pointer items-center justify-center rounded-full bg-(image:--mk-grad) text-white transition-transform duration-300 hover:scale-110 max-sm:size-11"
+                    className="mockup-glow flex size-14 shrink-0 cursor-pointer items-center justify-center rounded-full bg-(image:--mk-grad) text-ink transition-transform duration-300 hover:scale-110 max-sm:size-11"
                   >
                     {playing ? (
                       <svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden>

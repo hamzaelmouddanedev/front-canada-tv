@@ -1,6 +1,6 @@
-import { MapleLeaf } from "./MapleLeaf";
+import { LogoMark } from "./LogoMark";
 
-/** Position, size and timing of each leaf. Negative delays desync them from the first frame. */
+/** Position, size and timing of each mark. Negative delays desync them from the first frame. */
 const LEAVES = [
   { top: "6%", left: "4%", size: 200, drift: "26s", driftDelay: "0s", hueDelay: "0s", opacity: 0.2, tilt: -12 },
   { top: "12%", left: "72%", size: 150, drift: "20s", driftDelay: "-6s", hueDelay: "-2s", opacity: 0.17, tilt: 14 },
@@ -10,8 +10,8 @@ const LEAVES = [
   { top: "34%", left: "88%", size: 100, drift: "16s", driftDelay: "-14s", hueDelay: "-5s", opacity: 0.19, tilt: 8 },
 ];
 
-/** Decorative layer of drifting, colour-shifting maple leaves. Place inside a `relative` container. */
-export function MapleLeafBackground() {
+/** Decorative layer of drifting, colour-shifting IPTV Pro logo marks. Place inside a `relative` container. */
+export function LogoBackground() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
       {LEAVES.map((l, i) => (
@@ -28,7 +28,7 @@ export function MapleLeafBackground() {
             animationDelay: l.driftDelay,
           }}
         >
-          <MapleLeaf
+          <LogoMark
             className="size-full animate-word-hue motion-reduce:animate-none"
             style={{ animationDelay: l.hueDelay, rotate: `${l.tilt}deg` }}
           />

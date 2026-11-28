@@ -7,7 +7,7 @@ import { localePath, preferredLocale, type Locale } from "@/lib/i18n";
 import { getI18n } from "@/lib/locale";
 import { getRouteIndex, type RouteEntry, type Section } from "@/lib/routes";
 import { buildMetadata } from "@/lib/seo";
-import { formatPrice } from "@/lib/site";
+import { Price } from "@/components/Price";
 import { chip, panelCard, section } from "@/lib/ui";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -32,7 +32,7 @@ export default async function SitemapPage() {
         : entry.pageKey ? ui.nav[entry.pageKey] : tr(entry.title) || entry.path;
 
   const detail = (entry: RouteEntry) => {
-    if (entry.section === "plans" && entry.price != null) return formatPrice(entry.price, entry.currency, locale);
+    if (entry.section === "plans" && entry.price) return <Price prices={entry.price} locale={locale} />;
     if (entry.section === "blog" && entry.publishedAt) return formatDate(entry.publishedAt, locale);
     return null;
   };
@@ -52,8 +52,8 @@ export default async function SitemapPage() {
                 aria-labelledby={`sitemap-${key}`}
                 className={panelCard}
               >
-                <h2 id={`sitemap-${key}`} className="mb-5 flex items-center gap-3 text-[1.1rem] font-extrabold text-white">
-                  <span className="flex size-9 items-center justify-center rounded-[10px] bg-cta text-base" aria-hidden>
+                <h2 id={`sitemap-${key}`} className="mb-5 flex items-center gap-3 text-[1.1rem] font-extrabold text-fg">
+                  <span className="flex size-9 items-center justify-center rounded-[10px] bg-cta text-base text-ink" aria-hidden>
                     {icon}
                   </span>
                   {ui.sitemap[key]}
@@ -69,9 +69,9 @@ export default async function SitemapPage() {
                         <Link
                           href={localePath(target, entry.path)}
                           hrefLang={target}
-                          className="group flex items-baseline gap-3 rounded-xl px-3 py-[0.55rem] text-[0.92rem] text-fg transition-colors duration-200 hover:bg-lagoon/8 hover:text-ice"
+                          className="group flex items-baseline gap-3 rounded-xl px-3 py-[0.55rem] text-[0.92rem] text-fg transition-colors duration-200 hover:bg-accent/8 hover:text-accent"
                         >
-                          <span className="text-lagoon transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden>
+                          <span className="text-accent transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden>
                             ›
                           </span>
                           <span className="min-w-0 flex-1 break-words">{label(entry)}</span>

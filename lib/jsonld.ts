@@ -3,7 +3,8 @@ import { localePath, t, type Locale } from "./i18n";
 import { siteUrl } from "./sanity/env";
 import { hasImage, urlFor } from "./sanity/image";
 import type { ContactInfo, FaqPage, Plan } from "./sanity/types";
-import { SITE_NAME, currencyCode, whatsappLink } from "./site";
+import { CURRENCIES, DEFAULT_CURRENCY, type Currency } from "./currency";
+import { SITE_NAME, whatsappLink } from "./site";
 
 export const ORG_ID = `${siteUrl}/#organization`;
 export const WEBSITE_ID = `${siteUrl}/#website`;
@@ -23,7 +24,13 @@ export function organizationNode(contact: ContactInfo, locale: Locale, descripti
       url: `${siteUrl}${localePath(locale, "/contact")}`,
       telephone: contact?.whatsapp || undefined,
       email: contact?.email || undefined,
+      areaServed: [...MARKET_COUNTRIES],
+      availableLanguage: ["English", "French"],
     },
+    areaServed: [
+      { "@type": "Country", name: "Canada", identifier: "CA" },
+      { "@type": "Country", name: "United States", identifier: "US" },
+    ],
     sameAs: sameAs.length ? sameAs : undefined,
   };
 }
@@ -51,17 +58,25 @@ export function productNode(plan: Plan, locale: Locale) {
     category: "IPTV Subscription",
     sku: plan.slug,
     aggregateRating: ratingNode(plan),
-    offers: {
-      "@type": "Offer",
-      url,
-      price: plan.price != null ? plan.price.toFixed(2) : undefined,
-      priceCurrency: currencyCode(),
-      availability: "https://schema.org/InStock",
-      itemCondition: "https://schema.org/NewCondition",
-      seller: { "@id": ORG_ID },
-      shippingDetails: shippingDetailsNode(),
-      hasMerchantReturnPolicy: returnPolicyNode(locale),
-    },
+    // One Offer per currency the plan has a price in.
+    offers: CURRENCIES.flatMap((c) => {
+      const amount = plan.price?.[c.toLowerCase() as "cad" | "usd"];
+      return amount == null ? [] : [offerNode(url, amount, c, locale)];
+    }),
+  };
+}
+
+function offerNode(url: string, amount: number, currency: Currency, locale: Locale) {
+  return {
+    "@type": "Offer",
+    url,
+    price: amount.toFixed(2),
+    priceCurrency: currency,
+    availability: "https://schema.org/InStock",
+    itemCondition: "https://schema.org/NewCondition",
+    seller: { "@id": ORG_ID },
+    shippingDetails: shippingDetailsNode(currency),
+    hasMerchantReturnPolicy: returnPolicyNode(locale),
   };
 }
 
@@ -81,17 +96,19 @@ function ratingNode(plan: Plan) {
   };
 }
 
-/** Countries the offer is sold to (shipping destination and return policy). */
-const MARKET_COUNTRY = "CA";
+/** Countries the service is sold to (ISO 3166-1 alpha-2). */
+const MARKET_COUNTRIES = ["CA", "US"] as const;
+/** Each currency's offer targets the country that uses it. */
+const CURRENCY_COUNTRY: Record<Currency, (typeof MARKET_COUNTRIES)[number]> = { CAD: "CA", USD: "US" };
 /** Refund window in days; keep in sync with the policy page text in lib/i18n.ts. */
 export const REFUND_DAYS = 6;
 
 /** Digital delivery: the activation code is sent for free after payment (within a day). */
-function shippingDetailsNode() {
+function shippingDetailsNode(currency: Currency = DEFAULT_CURRENCY) {
   return {
     "@type": "OfferShippingDetails",
-    shippingRate: { "@type": "MonetaryAmount", value: 0, currency: currencyCode() },
-    shippingDestination: { "@type": "DefinedRegion", addressCountry: MARKET_COUNTRY },
+    shippingRate: { "@type": "MonetaryAmount", value: 0, currency },
+    shippingDestination: { "@type": "DefinedRegion", addressCountry: CURRENCY_COUNTRY[currency] },
     deliveryTime: {
       "@type": "ShippingDeliveryTime",
       handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
@@ -103,7 +120,7 @@ function shippingDetailsNode() {
 function returnPolicyNode(locale: Locale) {
   return {
     "@type": "MerchantReturnPolicy",
-    applicableCountry: MARKET_COUNTRY,
+    applicableCountry: [...MARKET_COUNTRIES],
     returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
     merchantReturnDays: REFUND_DAYS,
     returnFees: "https://schema.org/FreeReturn",

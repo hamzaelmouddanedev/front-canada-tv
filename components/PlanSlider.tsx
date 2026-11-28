@@ -45,7 +45,7 @@ export function PlanSlider({ children, prev, next }: { children: React.ReactNode
 
 
   const arrow =
-    "absolute top-1/2 z-10 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-lagoon/40 bg-bg/90 text-xl text-lagoon transition hover:scale-110 hover:bg-lagoon hover:text-bg";
+    "absolute top-1/2 z-10 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-accent/40 bg-bg/90 text-xl text-accent transition hover:scale-110 hover:bg-accent hover:text-bg";
 
   return (
     <div
@@ -60,7 +60,7 @@ export function PlanSlider({ children, prev, next }: { children: React.ReactNode
       </button>
       <div
         ref={ref}
-        className="flex snap-x justify-center-safe snap-mandatory items-start gap-6 overflow-x-auto scroll-smooth px-2 py-6 max-md:px-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x justify-center-safe snap-mandatory items-start gap-6 overflow-x-auto scroll-smooth px-2 py-6 max-md:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {children}
       </div>

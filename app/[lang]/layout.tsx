@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { cacheLife } from "next/cache";
 import { Footer } from "@/components/Footer";
@@ -11,6 +11,7 @@ import { graph, organizationNode, websiteNode } from "@/lib/jsonld";
 import { getI18n } from "@/lib/locale";
 import { siteUrl } from "@/lib/sanity/env";
 import { SITE_NAME, buildNav } from "@/lib/site";
+import { THEME_BG, themeInitScript } from "@/lib/theme";
 import "../globals.css";
 
 const inter = Inter({
@@ -32,6 +33,13 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: THEME_BG.light },
+    { media: "(prefers-color-scheme: dark)", color: THEME_BG.dark },
+  ],
+};
+
 async function currentYear() {
   "use cache";
   cacheLife("days");
@@ -49,7 +57,16 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const nav = buildNav(navbar, locale);
 
   return (
-    <html lang={locale} className={`${inter.variable} scroll-smooth motion-reduce:scroll-auto`}>
+    // data-theme defaults to dark for no-JS; themeInitScript swaps it before first paint, hence suppressHydrationWarning.
+    <html
+      lang={locale}
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${inter.variable} scroll-smooth motion-reduce:scroll-auto`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="flex min-h-screen flex-col overflow-x-hidden bg-bg font-sans text-fg">
         <JsonLd data={graph(organizationNode(contact, locale, t(footer?.text, locale)), websiteNode(locale))} />
         <Navbar
@@ -60,6 +77,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           ctaLabel={ui.subscribeNow}
           menuLabel={ui.menu}
           languageLabel={ui.language}
+          currencyLabel={ui.currency}
+          themeLabel={ui.theme}
         />
         {/* bg-flow: one spectrum for the whole page; sections stay transparent so it reads as continuous. */}
         <main className="flex-1 bg-flow">{children}</main>

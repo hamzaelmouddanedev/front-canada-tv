@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { MapleLeaf } from "./MapleLeaf";
+import { LogoMark } from "./LogoMark";
 
 const styles = {
-  nav: { link: "", icon: "size-10 rounded-[10px] text-[1.1rem]", text: "text-[1.3rem]" },
-  footer: { link: "mb-4", icon: "size-9 rounded-[9px] text-base", text: "text-[1.15rem]" },
+  nav: { link: "", icon: "size-10 rounded-[10px]", text: "text-[1.3rem]" },
+  footer: { link: "mb-4", icon: "size-9 rounded-[9px]", text: "text-[1.15rem]" },
 };
 
 export function Logo({ variant = "nav", href }: { variant?: "nav" | "footer"; href: string }) {
@@ -11,17 +11,12 @@ export function Logo({ variant = "nav", href }: { variant?: "nav" | "footer"; hr
   return (
     <Link href={href} className={`flex shrink-0 items-center gap-[0.6rem] ${s.link}`} aria-label="IPTV Pro">
       <span
-        className={`flex overflow-hidden ring-1 ring-white/20 ${s.icon}`}
+        className={`bg-spectrum flex items-center justify-center shadow-[0_4px_18px_-4px_color-mix(in_oklab,var(--color-turquoise)_70%,transparent)] ring-1 ring-fg/15 ${s.icon}`}
         aria-hidden
       >
-        {/* Flag of Canada: red | white with maple leaf | red */}
-        <span className="w-1/4 bg-[#d52b1e]" />
-        <span className="flex w-1/2 items-center justify-center bg-white">
-          <MapleLeaf className="size-[80%] text-[#d52b1e]" />
-        </span>
-        <span className="w-1/4 bg-[#d52b1e]" />
+        <LogoMark className="size-[70%] text-ink" />
       </span>
-      <span className={`font-extrabold tracking-[-0.5px] text-white ${s.text}`}>
+      <span className={`font-extrabold tracking-[-0.5px] text-fg ${s.text}`}>
         IPTV<span className="text-vivid">Pro</span>
       </span>
     </Link>

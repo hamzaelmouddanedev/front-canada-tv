@@ -94,7 +94,7 @@ export function MoviesTrack({ movies }: { movies: Movie[] }) {
             key={i}
             aria-hidden={i >= movies.length}
           >
-            <div className="relative aspect-[2/3] rounded-[14px] border border-lagoon/20 bg-white/4 shadow-[0_10px_30px_rgb(0_0_0/0.35)] transition-colors duration-300 group-hover:border-flamingo/60">
+            <div className="relative aspect-[2/3] rounded-[14px] border border-accent/20 bg-fg/4 shadow-[0_10px_30px_rgb(0_0_0/0.35)] transition-colors duration-300 group-hover:border-turquoise/70">
               <Image
                 src={`/movies/${encodeURIComponent(m.file)}`}
                 alt={i < movies.length ? m.alt : ""}
@@ -106,7 +106,7 @@ export function MoviesTrack({ movies }: { movies: Movie[] }) {
                 className="rounded-[14px] object-cover"
               />
             </div>
-            <figcaption className="mt-[0.7rem] truncate text-center text-[0.85rem] font-semibold text-muted transition-colors duration-300 group-hover:text-white">
+            <figcaption className="mt-[0.7rem] truncate text-center text-[0.85rem] font-semibold text-muted transition-colors duration-300 group-hover:text-fg">
               {m.title}
             </figcaption>
           </figure>

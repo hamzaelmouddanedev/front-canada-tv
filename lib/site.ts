@@ -1,4 +1,4 @@
-import { DEFAULT_LOCALE, getDict, localePath, t, type Locale } from "./i18n";
+import { getDict, localePath, t, type Locale } from "./i18n";
 import type { ContactInfo, LocaleValue, Navbar } from "./sanity/types";
 
 export const SITE_NAME = "IPTV Pro";
@@ -38,19 +38,4 @@ export function whatsappLink(contact: ContactInfo, text?: string) {
   const digits = contact?.whatsapp?.replace(/\D/g, "");
   if (!digits) return null;
   return `https://wa.me/${digits}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
-}
-
-/** The site sells in Canadian dollars only. */
-export const CURRENCY = "CAD";
-
-/** ISO 4217 code for JSON-LD. Always CAD, whatever the plan's Sanity `currency` says. */
-export function currencyCode() {
-  return CURRENCY;
-}
-
-/** Price in Canadian dollars, e.g. "58 CAD" (French uses a decimal comma: "58,99 CAD"). */
-export function formatPrice(price?: number, _currency?: string, locale: Locale = DEFAULT_LOCALE) {
-  if (price == null) return "—";
-  const amount = Number.isInteger(price) ? String(price) : price.toFixed(2).replace(".", locale === "fr" ? "," : ".");
-  return `${amount} CAD`;
 }

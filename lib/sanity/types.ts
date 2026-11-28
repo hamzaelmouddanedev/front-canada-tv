@@ -1,6 +1,8 @@
 // Mirrors the Studio schema in ../../iptv-sanity/iptv-canada/schemaTypes.
 // Every translatable field is a `localeString` / `localeText` object: { en, fr }.
 
+import type { Prices } from "../currency";
+
 export type LocaleValue = { en?: string; fr?: string } | null | undefined;
 
 export type SanityImage = {
@@ -78,9 +80,9 @@ export type Plan = {
   title?: LocaleValue;
   shortDescription?: LocaleValue;
   description?: LocaleValue;
-  currency?: string;
-  price?: number;
-  oldPrice?: number;
+  /** Per-currency prices (`{ cad, usd }`). */
+  price?: Prices;
+  oldPrice?: Prices;
   image?: SanityImage;
   salesCount?: number;
   slug?: string;
@@ -111,6 +113,6 @@ type Availability = { en: boolean; fr: boolean };
 
 export type RouteIndexData = {
   singletons: (Indexing & { _type: "homePage" | "aboutPage" | "faqPage" | "blogPage" | "contactInfo" })[];
-  plans: (Indexing & Availability & { slug: string; title?: LocaleValue; price?: number; currency?: string })[];
+  plans: (Indexing & Availability & { slug: string; title?: LocaleValue; price?: Prices })[];
   posts: (Indexing & Availability & { slug: string; title?: LocaleValue; publishedAt?: string })[];
 };

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Fragment } from "react";
 import { DeviceMockup } from "@/components/DeviceMockup";
-import { MapleLeafBackground } from "@/components/MapleLeafBackground";
+import { LogoBackground } from "@/components/LogoBackground";
 import { WaveDivider } from "@/components/WaveDivider";
 import { altText } from "@/lib/i18n";
 import { getI18n } from "@/lib/locale";
@@ -31,8 +31,8 @@ export async function InfoSections({ sections, features, id = "about", leaves = 
     <section id={id} className={`${section} relative isolate overflow-hidden`}>
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         {/* Matching-gradient overlay on top of the page spectrum; faded at top and bottom so it blends into the neighbouring sections. */}
-        <div className="absolute inset-0 opacity-25 animate-rainbow bg-size-[400%_400%] bg-[linear-gradient(120deg,var(--color-flamingo),var(--color-magenta),var(--color-periwinkle),var(--color-azure),var(--color-cerulean),var(--color-flamingo))] mask-[linear-gradient(180deg,transparent,#000_20%,#000_80%,transparent)] motion-reduce:animate-none" />
-        {leaves && <MapleLeafBackground />}
+        <div className="absolute inset-0 opacity-25 animate-rainbow bg-size-[400%_400%] bg-[linear-gradient(120deg,var(--color-sky),var(--color-cornflower),var(--color-periwinkle),var(--color-lavender),var(--color-plum),var(--color-sky))] mask-[linear-gradient(180deg,transparent,#000_20%,#000_80%,transparent)] motion-reduce:animate-none" />
+        {leaves && <LogoBackground />}
       </div>
       {items.map((s, i) => {
         const title = s ? tr(s.title) : ui.about.title;
@@ -68,8 +68,8 @@ export async function InfoSections({ sections, features, id = "about", leaves = 
               </div>
             ) : (
             <div className={`relative max-md:order-1 ${imageLeft ? "order-1" : "order-2"}`}>
-              <div className="pointer-events-none absolute -inset-2 rounded-3xl border border-lagoon/20" />
-              <div className="pointer-events-none absolute -inset-px z-1 rounded-[20px] bg-linear-135 from-ruby/15 via-lagoon/10 to-transparent to-60%" />
+              <div className="pointer-events-none absolute -inset-2 rounded-3xl border border-accent/20" />
+              <div className="pointer-events-none absolute -inset-px z-1 rounded-[20px] bg-linear-135 from-lavender/15 via-accent/10 to-transparent to-60%" />
               {s && hasImage(s.image) ? (
                 <Image
                   src={urlFor(s.image).width(1200).url()}

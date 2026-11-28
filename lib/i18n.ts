@@ -78,6 +78,8 @@ const dictionary = {
       sub: "The latest films and the most popular series, ready to stream whenever you want.",
     },
     language: "Language",
+    currency: "Currency",
+    theme: "Toggle light / dark theme",
     about: {
       label: "About Us",
       title: "An Entertainment Experience Like No Other",
@@ -109,6 +111,16 @@ const dictionary = {
       next: "Next plans",
       empty: "Plans will be available soon.",
       oneTime: "One-time payment",
+    },
+    testimonials: {
+      label: "Testimonials",
+      title: "Loved by Viewers Around the World",
+      sub: "What subscribers in the US, Canada, the UK, France, Brazil, Turkey and Mexico say about us.",
+      rating: "average rating",
+      countries: "countries",
+      plan: "{n}-month plan",
+      planOne: "1-month plan",
+      stars: "{n} out of 5 stars",
     },
     faq: {
       label: "FAQ",
@@ -250,6 +262,8 @@ const dictionary = {
       sub: "Les derniers films et les séries les plus populaires, prêts à regarder quand vous le voulez.",
     },
     language: "Langue",
+    currency: "Devise",
+    theme: "Basculer thème clair / sombre",
     about: {
       label: "À propos",
       title: "Une expérience de divertissement unique",
@@ -281,6 +295,16 @@ const dictionary = {
       next: "Forfaits suivants",
       empty: "Les forfaits seront bientôt disponibles.",
       oneTime: "Paiement unique",
+    },
+    testimonials: {
+      label: "Témoignages",
+      title: "Adoré par des téléspectateurs du monde entier",
+      sub: "Ce que disent nos abonnés aux États-Unis, au Canada, au Royaume-Uni, en France, au Brésil, en Turquie et au Mexique.",
+      rating: "note moyenne",
+      countries: "pays",
+      plan: "Forfait {n} mois",
+      planOne: "Forfait 1 mois",
+      stars: "{n} étoiles sur 5",
     },
     faq: {
       label: "FAQ",

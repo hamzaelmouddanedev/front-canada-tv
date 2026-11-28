@@ -29,7 +29,7 @@ function Icon({ children }: { children: ReactNode }) {
  */
 const CARDS: { accent: string; icon: ReactNode }[] = [
   {
-    accent: "#f43f5e",
+    accent: "var(--color-accent)",
     icon: (
       <Icon>
         <rect width="20" height="15" x="2" y="7" rx="2" />
@@ -38,7 +38,7 @@ const CARDS: { accent: string; icon: ReactNode }[] = [
     ),
   },
   {
-    accent: "#a855f7",
+    accent: "var(--color-accent-2)",
     icon: (
       <Icon>
         <rect width="18" height="18" x="3" y="3" rx="2" />
@@ -47,7 +47,7 @@ const CARDS: { accent: string; icon: ReactNode }[] = [
     ),
   },
   {
-    accent: "#38bdf8",
+    accent: "var(--color-warm)",
     icon: (
       <Icon>
         <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
@@ -60,7 +60,7 @@ const CARDS: { accent: string; icon: ReactNode }[] = [
     ),
   },
   {
-    accent: "#ec4899",
+    accent: "var(--color-accent)",
     icon: (
       <Icon>
         <rect width="20" height="14" x="2" y="3" rx="2" />
@@ -72,7 +72,7 @@ const CARDS: { accent: string; icon: ReactNode }[] = [
     ),
   },
   {
-    accent: "#3b82f6",
+    accent: "var(--color-accent-2)",
     icon: (
       <Icon>
         <path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" />
@@ -83,7 +83,7 @@ const CARDS: { accent: string; icon: ReactNode }[] = [
     ),
   },
   {
-    accent: "#fb7185",
+    accent: "var(--color-warm)",
     icon: (
       <Icon>
         <circle cx="12" cy="12" r="10" />
@@ -105,9 +105,9 @@ export async function FeaturesSection({ id = "features" }: Props) {
     <section id={id} aria-labelledby={headingId} className={`${section} relative isolate overflow-hidden`}>
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         {/* Faint dot grid, faded toward the edges. */}
-        <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#fff_1px,transparent_1px)] bg-size-[22px_22px] mask-[radial-gradient(ellipse_at_center,#000_40%,transparent_80%)]" />
-        {/* Pink / blue glow in the bottom-right corner. */}
-        <div className="absolute -right-40 -bottom-40 size-[640px] rounded-full opacity-[0.12] blur-3xl bg-[radial-gradient(circle_at_center,#ec4899,#3b82f6_55%,transparent_70%)]" />
+        <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(var(--color-fg)_1px,transparent_1px)] bg-size-[22px_22px] mask-[radial-gradient(ellipse_at_center,#000_40%,transparent_80%)]" />
+        {/* Turquoise / lavender glow in the bottom-right corner. */}
+        <div className="absolute -right-40 -bottom-40 size-[640px] rounded-full opacity-[0.12] blur-3xl bg-[radial-gradient(circle_at_center,var(--color-turquoise),var(--color-lavender)_55%,transparent_70%)]" />
       </div>
 
       <div className={sectionHeadCenter}>
@@ -122,22 +122,22 @@ export async function FeaturesSection({ id = "features" }: Props) {
           return (
             <article
               key={item.title}
-              className="feature-card relative overflow-hidden rounded-[20px] border border-white/6 bg-[#151826] p-8 max-[480px]:p-6"
+              className="feature-card relative overflow-hidden rounded-[20px] border border-line bg-surface p-8 max-[480px]:p-6"
               style={{ "--accent": card.accent, "--i": i } as React.CSSProperties}
             >
               <div className="flex items-start justify-between gap-4">
                 <div
-                  className="feature-icon-box flex size-16 shrink-0 items-center justify-center rounded-[14px] border border-white/8 bg-white/3"
+                  className="feature-icon-box flex size-16 shrink-0 items-center justify-center rounded-[14px] border border-fg/8 bg-fg/3"
                   style={{ color: card.accent }}
                 >
                   {card.icon}
                 </div>
-                <span className="rounded-full border border-white/10 bg-white/4 px-[14px] py-1.5 text-[13px] font-semibold whitespace-nowrap text-slate-300">
+                <span className="rounded-full border border-fg/10 bg-fg/4 px-[14px] py-1.5 text-[13px] font-semibold whitespace-nowrap text-muted">
                   {item.stat}
                 </span>
               </div>
-              <h3 className="mt-10 text-[22px] leading-snug font-bold text-white">{item.title}</h3>
-              <p className="mt-3 text-base leading-[1.75] text-[#94a3b8]">{item.text}</p>
+              <h3 className="mt-10 text-[22px] leading-snug font-bold text-fg">{item.title}</h3>
+              <p className="mt-3 text-base leading-[1.75] text-muted">{item.text}</p>
             </article>
           );
         })}

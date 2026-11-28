@@ -28,9 +28,9 @@ export async function PostCard({ post }: { post: Post }) {
   const title = tr(post.title);
   return (
     <Link href={localePath(locale, `/blog/${post.slug}`)} className={`flex flex-col overflow-hidden rounded-[20px] border text-inherit transition duration-300 hover:-translate-y-1.5 ${
-        post.featured ? "border-vivid" : "border-lagoon/15 bg-harbor/10 hover:border-lagoon/45"
+        post.featured ? "border-vivid" : "border-accent/15 bg-tint/10 hover:border-accent/45"
       }`}>
-      <div className="relative aspect-video bg-amethyst/20">
+      <div className="relative aspect-video bg-lavender/20">
         {hasImage(post.coverImage) && (
           <Image
             src={urlFor(post.coverImage).width(800).height(450).fit("crop").url()}
@@ -46,9 +46,9 @@ export async function PostCard({ post }: { post: Post }) {
           <CategoryChips post={post} locale={locale} />
           {post.publishedAt && <time dateTime={post.publishedAt}>{formatDate(post.publishedAt, locale)}</time>}
         </div>
-        <h2 className="text-[1.15rem] leading-[1.4] font-extrabold text-white">{title}</h2>
+        <h2 className="text-[1.15rem] leading-[1.4] font-extrabold text-fg">{title}</h2>
         {tr(post.excerpt) && <p className="text-[0.9rem] leading-[1.7] text-muted">{tr(post.excerpt)}</p>}
-        <span className="mt-auto text-[0.88rem] font-bold text-lagoon">{ui.blog.readMore}</span>
+        <span className="mt-auto text-[0.88rem] font-bold text-accent">{ui.blog.readMore}</span>
       </div>
     </Link>
   );

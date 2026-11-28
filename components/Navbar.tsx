@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { LOCALES, switchLocalePath, type Locale } from "@/lib/i18n";
 import type { NavItem } from "@/lib/site";
 import { Logo } from "./Logo";
+import { CurrencySwitch } from "./Price";
+import { ThemeToggle } from "./ThemeToggle";
 
 const navCta =
   "inline-block rounded-full bg-cta transition-[background-position,translate] duration-300 hover:-translate-y-px hover:bg-right";
@@ -18,6 +20,8 @@ type Props = {
   ctaLabel: string;
   menuLabel: string;
   languageLabel: string;
+  currencyLabel: string;
+  themeLabel: string;
 };
 
 function LanguageSwitch({
@@ -33,7 +37,7 @@ function LanguageSwitch({
 }) {
   return (
     <div
-      className={`inline-flex rounded-full border border-lagoon/20 bg-white/4 p-[3px]`}
+      className={`inline-flex rounded-full border border-accent/20 bg-fg/4 p-[3px]`}
       role="group"
       aria-label={label}
     >
@@ -41,7 +45,7 @@ function LanguageSwitch({
         <Link
           key={l}
           href={switchLocalePath(pathname, l)}
-          className={`rounded-full font-bold tracking-[0.04em] text-muted transition duration-200 hover:text-white aria-[current=true]:bg-cta aria-[current=true]:text-white ${
+          className={`rounded-full font-bold tracking-[0.04em] text-muted transition duration-200 hover:text-fg aria-[current=true]:bg-cta aria-[current=true]:text-ink hover:aria-[current=true]:text-ink ${
             mobile ? "px-[0.9rem] py-[0.35rem] text-[0.85rem]" : "px-[0.7rem] py-[0.3rem] text-[0.78rem]"
           }`}
           hrefLang={l}
@@ -55,7 +59,7 @@ function LanguageSwitch({
   );
 }
 
-export function Navbar({ items, locale, homeHref, ctaHref, ctaLabel, menuLabel, languageLabel }: Props) {
+export function Navbar({ items, locale, homeHref, ctaHref, ctaLabel, menuLabel, languageLabel, currencyLabel, themeLabel }: Props) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -92,7 +96,7 @@ export function Navbar({ items, locale, homeHref, ctaHref, ctaLabel, menuLabel, 
               <li key={item.href + item.label}>
                 <Link
                   href={item.href}
-                  className="relative py-1 text-[0.95rem] font-medium text-muted transition-colors duration-200 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-vivid after:transition-transform after:duration-300 hover:text-white hover:after:scale-x-100 aria-[current=page]:text-white aria-[current=page]:after:scale-x-100"
+                  className="relative py-1 text-[0.95rem] font-medium text-muted transition-colors duration-200 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-vivid after:transition-transform after:duration-300 hover:text-fg hover:after:scale-x-100 aria-[current=page]:text-fg aria-[current=page]:after:scale-x-100"
                   aria-current={isActive(item.href) ? "page" : undefined}
                 >
                   {item.label}
@@ -103,13 +107,16 @@ export function Navbar({ items, locale, homeHref, ctaHref, ctaLabel, menuLabel, 
         </div>
 
         <div className="flex items-center gap-4 max-md:hidden">
+          <ThemeToggle label={themeLabel} />
+          <CurrencySwitch label={currencyLabel} />
           <LanguageSwitch locale={locale} pathname={pathname} label={languageLabel} />
-          <Link href={ctaHref} className={`${navCta} px-[1.4rem] py-2 font-bold text-white`}>
+          <Link href={ctaHref} className={`${navCta} px-[1.4rem] py-2 font-bold text-ink`}>
             {ctaLabel}
           </Link>
         </div>
 
         <div className="hidden items-center gap-3 max-md:flex">
+        <ThemeToggle label={themeLabel} />
         <LanguageSwitch locale={locale} pathname={pathname} label={languageLabel} mobile />
         <button
           type="button"
@@ -128,7 +135,7 @@ export function Navbar({ items, locale, homeHref, ctaHref, ctaLabel, menuLabel, 
 
       <div
         id="mobile-menu"
-        className={`absolute inset-x-0 top-full z-99 flex-col gap-4 border-b border-lagoon/20 bg-flow-0/98 px-8 py-6 backdrop-blur-xl md:hidden ${
+        className={`absolute inset-x-0 top-full z-99 flex-col gap-4 border-b border-accent/20 bg-flow-0/98 px-8 py-6 backdrop-blur-xl md:hidden ${
           open ? "flex" : "hidden"
         }`}
       >
@@ -136,16 +143,20 @@ export function Navbar({ items, locale, homeHref, ctaHref, ctaLabel, menuLabel, 
           <Link
             key={item.href + item.label}
             href={item.href}
-            className="border-b border-white/5 py-2 text-[1.05rem] font-medium text-fg transition-colors hover:text-lagoon aria-[current=page]:text-lagoon"
+            className="border-b border-line py-2 text-[1.05rem] font-medium text-fg transition-colors hover:text-accent aria-[current=page]:text-accent"
             aria-current={isActive(item.href) ? "page" : undefined}
             onClick={() => setOpen(false)}
           >
             {item.label}
           </Link>
         ))}
+        <div className="flex items-center gap-3 pt-1">
+          <span className="text-[0.85rem] font-medium text-muted">{currencyLabel}</span>
+          <CurrencySwitch label={currencyLabel} mobile />
+        </div>
         <Link
           href={ctaHref}
-          className={`${navCta} mt-2 self-start px-[1.8rem] py-[0.7rem] text-[1.05rem] font-medium text-white`}
+          className={`${navCta} mt-2 self-start px-[1.8rem] py-[0.7rem] text-[1.05rem] font-medium text-ink`}
           onClick={() => setOpen(false)}>
           {ctaLabel}
         </Link>
