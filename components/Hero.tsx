@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getI18n } from "@/lib/locale";
-import type { HomePage } from "@/lib/sanity/types";
+import type { HomePage, Plan } from "@/lib/sanity/types";
 import { btnOutline, btnPrimary } from "@/lib/ui";
 import { HeroTitle } from "@/components/HeroText";
+import { HeroCards } from "@/components/HeroCards";
 
-export async function Hero({ home }: { home: HomePage }) {
+export async function Hero({ home, plans }: { home: HomePage; plans: Plan[] }) {
   const { ui, tr, href } = await getI18n();
   const title = tr(home?.title) || ui.hero.title;
   const desc = tr(home?.shortDescription) || ui.hero.desc;
@@ -57,6 +58,8 @@ export async function Hero({ home }: { home: HomePage }) {
             {ui.contactUs}
           </Link>
         </div>
+
+        <HeroCards plans={plans} />
 
         <div className="mt-12 flex gap-10 border-t border-fg/10 pt-8 max-md:gap-6 max-[480px]:flex-wrap">
           {ui.hero.stats.map(([num, label]) => (

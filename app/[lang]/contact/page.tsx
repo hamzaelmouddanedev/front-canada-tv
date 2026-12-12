@@ -66,7 +66,7 @@ export default async function ContactPage() {
               </div>
             )}
           </div>
-          <ContactForm locale={locale} labels={ui.contact} />
+          <ContactForm locale={locale} labels={ui.contact} trialSubject={ui.hero.trial.subject} />
         </div>
       </section>
     </>

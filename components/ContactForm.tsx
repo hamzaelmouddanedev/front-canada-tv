@@ -1,14 +1,15 @@
 "use client";
 
-import { useActionState } from "react";
+import { Suspense, useActionState } from "react";
 import { createSubmission, type FormState } from "@/app/actions";
 import type { Dict, Locale } from "@/lib/i18n";
 import { PhoneField } from "@/components/PhoneField";
+import { SubjectInput } from "@/components/SubjectInput";
 import { btnPrimary, fieldInput, fieldLabel, formCard, formGrid, formMsgErr, formMsgOk, honeypot } from "@/lib/ui";
 
 const initial: FormState = { status: "idle", message: "" };
 
-export function ContactForm({ locale, labels }: { locale: Locale; labels: Dict["contact"] }) {
+export function ContactForm({ locale, labels, trialSubject }: { locale: Locale; labels: Dict["contact"]; trialSubject: string }) {
   const ui = { contact: labels };
   const [state, action, pending] = useActionState(createSubmission, initial);
 
@@ -43,7 +44,10 @@ export function ContactForm({ locale, labels }: { locale: Locale; labels: Dict["
         </div>
         <div>
           <label className={fieldLabel} htmlFor="c-title">{ui.contact.subject} *</label>
-          <input className={fieldInput} id="c-title" name="title" required maxLength={200} />
+          {/* useSearchParams needs a Suspense boundary so the rest of the page stays prerendered. */}
+          <Suspense fallback={<input className={fieldInput} id="c-title" name="title" required maxLength={200} />}>
+            <SubjectInput className={fieldInput} id="c-title" name="title" required maxLength={200} trialSubject={trialSubject} />
+          </Suspense>
         </div>
         <div>
           <label className={fieldLabel} htmlFor="c-description">{ui.contact.message}</label>

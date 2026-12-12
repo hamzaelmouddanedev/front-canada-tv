@@ -55,6 +55,7 @@ const dictionary = {
     backToTop: "Back to top",
     hero: {
       badge: "Professional IPTV Service",
+      trial: { title: "Free test 24h", price: "Free", cta: "Request it", subject: "Free test 24h" },
       title: "Experience a World of Entertainment Without Limits",
       desc: "Enjoy thousands of live channels, movies, and series in stunning quality, anytime and anywhere.",
       stats: [
@@ -239,6 +240,7 @@ const dictionary = {
     backToTop: "Haut de page",
     hero: {
       badge: "Service IPTV professionnel",
+      trial: { title: "Essai gratuit 24 h", price: "Gratuit", cta: "Le demander", subject: "Essai gratuit 24 h" },
       title: "Un monde de divertissement sans limites",
       desc: "Des milliers de chaînes en direct, de films et de séries en qualité exceptionnelle, partout et en tout temps.",
       stats: [
