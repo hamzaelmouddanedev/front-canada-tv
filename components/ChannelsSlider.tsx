@@ -33,7 +33,7 @@ export async function ChannelsSlider() {
               <div className="relative size-16 overflow-hidden rounded-[14px] border border-fg/8 bg-fg/5">
                 <Image
                   src={`/channel/${encodeURIComponent(c.file)}`}
-                  alt={i < CHANNELS.length ? altText(ui.alt.channel, c.name) : ""}
+                  alt={altText(ui.alt.channel, c.name)}
                   fill
                   sizes="64px"
                   className="object-cover"

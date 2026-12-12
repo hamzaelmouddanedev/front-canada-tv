@@ -48,6 +48,7 @@ function ReviewCard({ review, country, planLabel, quote, starsLabel, hidden }: C
 
 /** Customer reviews from several countries, in two auto-scrolling rows (home page + plan pages). */
 export async function TestimonialsSection({ id = "testimonials" }: { id?: string }) {
+  if (!TESTIMONIALS.length) return null;
   const { locale, ui } = await getI18n();
   const l = ui.testimonials;
   const headingId = `${id}-title`;

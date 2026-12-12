@@ -2,9 +2,9 @@ import { NextResponse, type NextRequest } from "next/server";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n";
 
 /**
- * Locale-less URLs (`/`, `/plans`) always open in the default language (English).
+ * Locale-less URLs (`/`, `/plans`) always open in DEFAULT_LOCALE (NEXT_PUBLIC_SITE_LOCALE).
  * The browser language and previously viewed language are ignored on purpose;
- * visitors switch to French with the EN/FR switch (`/fr/...`).
+ * visitors switch language with the EN/FR switch.
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -12,7 +12,8 @@ export function proxy(request: NextRequest) {
 
   const url = request.nextUrl.clone();
   url.pathname = `/${DEFAULT_LOCALE}${pathname === "/" ? "" : pathname}`;
-  return NextResponse.redirect(url);
+  // Permanent (308), so search engines pass ranking signals on to the localized URL.
+  return NextResponse.redirect(url, 308);
 }
 
 export const config = {

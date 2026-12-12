@@ -30,6 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(siteUrl),
     title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
     description: ui.hero.desc,
+    robots: { index: true, follow: true },
   };
 }
 
@@ -59,7 +60,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     // data-theme defaults to dark for no-JS; themeInitScript swaps it before first paint, hence suppressHydrationWarning.
     <html
-      lang={locale}
+      lang={`${locale}-CA`}
       data-theme="dark"
       suppressHydrationWarning
       className={`${inter.variable} scroll-smooth motion-reduce:scroll-auto`}

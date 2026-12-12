@@ -53,7 +53,8 @@ export function buildMetadata(seo: Seo | undefined, fallback: Fallback, locale: 
     description,
     keywords: seo?.keywords?.length ? seo.keywords : undefined,
     alternates: { canonical, languages },
-    robots: seo?.noIndex ? { index: false, follow: false } : undefined,
+    // Always set: an `undefined` key here would erase the layout's default.
+    robots: seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
     openGraph: {
       title: tr(seo?.ogTitle) || title,
       description: tr(seo?.ogDescription) || description,

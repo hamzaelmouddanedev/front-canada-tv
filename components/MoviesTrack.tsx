@@ -72,13 +72,11 @@ export function MoviesTrack({ movies }: { movies: Movie[] }) {
     {/* Blurred backdrop, masked top and bottom so it fades into the page spectrum. */}
     <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden mask-[linear-gradient(180deg,transparent,#000_30%,#000_70%,transparent)]" aria-hidden="true">
       {movies.map((m, i) => (
-        <Image
+        // A CSS background, not an <img>: purely decorative, so there is nothing to describe.
+        <div
           key={m.file}
-          src={`/movies/${encodeURIComponent(m.file)}`}
-          alt=""
-          fill
-          unoptimized
-          className={`scale-125 object-cover blur-2xl transition-opacity duration-700 ${i === active ? "opacity-45" : "opacity-0"}`}
+          style={{ backgroundImage: `url("/movies/${encodeURIComponent(m.file)}")` }}
+          className={`absolute inset-0 scale-125 bg-cover bg-center blur-2xl transition-opacity duration-700 ${i === active ? "opacity-45" : "opacity-0"}`}
         />
       ))}
       <div className="absolute inset-0 bg-bg/30" />
@@ -97,7 +95,7 @@ export function MoviesTrack({ movies }: { movies: Movie[] }) {
             <div className="relative aspect-[2/3] rounded-[14px] border border-accent/20 bg-fg/4 shadow-[0_10px_30px_rgb(0_0_0/0.35)] transition-colors duration-300 group-hover:border-turquoise/70">
               <Image
                 src={`/movies/${encodeURIComponent(m.file)}`}
-                alt={i < movies.length ? m.alt : ""}
+                alt={m.alt}
                 fill
                 unoptimized
                 // The marquee slides posters in from off-screen, so lazy loading shows empty boxes.

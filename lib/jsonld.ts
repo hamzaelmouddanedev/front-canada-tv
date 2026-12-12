@@ -4,18 +4,20 @@ import { siteUrl } from "./sanity/env";
 import { hasImage, urlFor } from "./sanity/image";
 import type { ContactInfo, FaqPage, Plan } from "./sanity/types";
 import { CURRENCIES, DEFAULT_CURRENCY, type Currency } from "./currency";
-import { SITE_NAME, whatsappLink } from "./site";
+import { SITE_NAME } from "./site";
 
 export const ORG_ID = `${siteUrl}/#organization`;
 export const WEBSITE_ID = `${siteUrl}/#website`;
 
 export function organizationNode(contact: ContactInfo, locale: Locale, description?: string) {
-  const sameAs = [contact?.facebook, whatsappLink(contact)].filter(Boolean);
+  // sameAs lists official profiles only (a wa.me chat link is not one).
+  const sameAs = [contact?.facebook].filter(Boolean);
   return {
     "@type": "Organization",
     "@id": ORG_ID,
     name: SITE_NAME,
     url: siteUrl,
+    logo: { "@type": "ImageObject", url: `${siteUrl}/icon-512.png`, width: 512, height: 512 },
     description: description || undefined,
     email: contact?.email || undefined,
     contactPoint: {
@@ -57,7 +59,6 @@ export function productNode(plan: Plan, locale: Locale) {
     brand: { "@type": "Brand", name: SITE_NAME },
     category: "IPTV Subscription",
     sku: plan.slug,
-    aggregateRating: ratingNode(plan),
     // One Offer per currency the plan has a price in.
     offers: CURRENCIES.flatMap((c) => {
       const amount = plan.price?.[c.toLowerCase() as "cad" | "usd"];
@@ -77,22 +78,6 @@ function offerNode(url: string, amount: number, currency: Currency, locale: Loca
     seller: { "@id": ORG_ID },
     shippingDetails: shippingDetailsNode(currency),
     hasMerchantReturnPolicy: returnPolicyNode(locale),
-  };
-}
-
-/** Star rating shown in Product rich results. */
-const RATING_VALUE = 4.5;
-
-/** Uses the plan's sales count as the rating count; omitted when there are no sales. */
-function ratingNode(plan: Plan) {
-  const count = plan.salesCount ?? 0;
-  if (count < 1) return undefined;
-  return {
-    "@type": "AggregateRating",
-    ratingValue: RATING_VALUE,
-    bestRating: 5,
-    worstRating: 1,
-    ratingCount: count,
   };
 }
 

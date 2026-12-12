@@ -1,3 +1,4 @@
+import { CLAIMS } from "./claims";
 import type { LocaleValue } from "./sanity/types";
 
 export const LOCALES = ["en", "fr"] as const;
@@ -57,10 +58,10 @@ const dictionary = {
       title: "Experience a World of Entertainment Without Limits",
       desc: "Enjoy thousands of live channels, movies, and series in stunning quality, anytime and anywhere.",
       stats: [
-        ["+10K", "Live Channels"],
+        [CLAIMS.channels.en, "Live Channels"],
         ["4K", "Picture Quality"],
         ["24/7", "Support"],
-        ["99%", "Uptime"],
+        [CLAIMS.uptime.en, "Uptime"],
       ],
     },
     channelsLabel: "Channels included",
@@ -90,8 +91,8 @@ const dictionary = {
       title: "Everything You Need in One Subscription",
       sub: "Live TV, movies, sports and series in stunning quality, on every screen you own.",
       items: [
-        { stat: "18,000+ Channels", title: "Live TV Channels", text: "Access thousands of international, national, news, documentary, and entertainment networks from the US, UK, Europe, Middle East, and worldwide." },
-        { stat: "60,000+ VOD", title: "Movies & TV Series", text: "Binge the latest box-office premieres, trending series, and classic cinema on demand with multi-language subtitles and Dolby Surround sound." },
+        { stat: `${CLAIMS.channels.en} Channels`, title: "Live TV Channels", text: "Access thousands of international, national, news, documentary, and entertainment networks from the US, UK, Europe, Middle East, and worldwide." },
+        { stat: `${CLAIMS.vod.en} VOD`, title: "Movies & TV Series", text: "Binge the latest box-office premieres, trending series, and classic cinema on demand with multi-language subtitles and Dolby Surround sound." },
         { stat: "PPV & 60 FPS", title: "Live Sports", text: "Never miss a goal or knockout. Watch top football leagues, Formula 1, UFC PPV events, NBA, and NFL in smooth 60fps feeds." },
         { stat: "4K UHD / HEVC", title: "HD & 4K Streaming", text: "Powered by H.265 HEVC compression and adaptive bitrate streaming so you enjoy razor-sharp 4K, Full HD, and HD playback on any internet speed." },
         { stat: "All Platforms", title: "Multi-Device Compatibility", text: "Stream effortlessly across Samsung & LG Smart TVs, Amazon Firestick, Apple TV, Android boxes, iOS, Windows, Mac, and MAG portals." },
@@ -114,8 +115,8 @@ const dictionary = {
     },
     testimonials: {
       label: "Testimonials",
-      title: "Loved by Viewers Around the World",
-      sub: "What subscribers in the US, Canada, the UK, France, Brazil, Turkey and Mexico say about us.",
+      title: "What Subscribers Say",
+      sub: "Reviews from our subscribers.",
       rating: "average rating",
       countries: "countries",
       plan: "{n}-month plan",
@@ -241,10 +242,10 @@ const dictionary = {
       title: "Un monde de divertissement sans limites",
       desc: "Des milliers de chaînes en direct, de films et de séries en qualité exceptionnelle, partout et en tout temps.",
       stats: [
-        ["+10K", "Chaînes en direct"],
+        [CLAIMS.channels.fr, "Chaînes en direct"],
         ["4K", "Qualité d'image"],
         ["24/7", "Soutien"],
-        ["99%", "Disponibilité"],
+        [CLAIMS.uptime.fr, "Disponibilité"],
       ],
     },
     channelsLabel: "Chaînes incluses",
@@ -274,8 +275,8 @@ const dictionary = {
       title: "Tout ce qu’il vous faut dans un seul abonnement",
       sub: "Télé en direct, films, sports et séries en qualité exceptionnelle, sur tous vos écrans.",
       items: [
-        { stat: "18 000+ chaînes", title: "Chaînes de télé en direct", text: "Accédez à des milliers de chaînes internationales et nationales — nouvelles, documentaires et divertissement — des États-Unis, du Royaume-Uni, d’Europe, du Moyen-Orient et du monde entier." },
-        { stat: "60 000+ VOD", title: "Films et séries", text: "Dévorez les dernières sorties en salle, les séries du moment et les classiques du cinéma sur demande, avec sous-titres multilingues et son Dolby Surround." },
+        { stat: `${CLAIMS.channels.fr} chaînes`, title: "Chaînes de télé en direct", text: "Accédez à des milliers de chaînes internationales et nationales — nouvelles, documentaires et divertissement — des États-Unis, du Royaume-Uni, d’Europe, du Moyen-Orient et du monde entier." },
+        { stat: `${CLAIMS.vod.fr} VOD`, title: "Films et séries", text: "Dévorez les dernières sorties en salle, les séries du moment et les classiques du cinéma sur demande, avec sous-titres multilingues et son Dolby Surround." },
         { stat: "PPV et 60 FPS", title: "Sports en direct", text: "Ne manquez aucun but ni aucun K.-O. Regardez les grands championnats de soccer, la Formule 1, les événements UFC à la carte, la NBA et la NFL en flux fluides à 60 i/s." },
         { stat: "4K UHD / HEVC", title: "Diffusion HD et 4K", text: "Grâce à la compression H.265 HEVC et au débit adaptatif, profitez d’une image 4K, Full HD et HD d’une netteté remarquable, quelle que soit votre connexion." },
         { stat: "Toutes plateformes", title: "Compatible multi-appareils", text: "Regardez sans effort sur les téléviseurs intelligents Samsung et LG, Amazon Firestick, Apple TV, boîtiers Android, iOS, Windows, Mac et portails MAG." },
@@ -298,8 +299,8 @@ const dictionary = {
     },
     testimonials: {
       label: "Témoignages",
-      title: "Adoré par des téléspectateurs du monde entier",
-      sub: "Ce que disent nos abonnés aux États-Unis, au Canada, au Royaume-Uni, en France, au Brésil, en Turquie et au Mexique.",
+      title: "Ce que disent nos abonnés",
+      sub: "Les avis de nos abonnés.",
       rating: "note moyenne",
       countries: "pays",
       plan: "Forfait {n} mois",

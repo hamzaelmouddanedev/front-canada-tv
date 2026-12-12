@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { CLAIMS } from "@/lib/claims";
 import type { Locale } from "@/lib/i18n";
 
 /* ------------------------------------------------------------------ */
@@ -73,7 +74,7 @@ export const deviceMockupContent: Record<Locale, MockupContent> = {
       live: {
         image: images.space,
         alt: "Starry night sky reflected on calm water",
-        eyebrow: "Live TV • 20,000+ Channels",
+        eyebrow: `Live TV • ${CLAIMS.channels.en} Channels`,
         title: "Deep Space: Live Documentary",
         meta: "Now Playing • Documentary • 1080p / 4K • Catch-Up & EPG",
         progressLabel: "Live / HD",
@@ -83,7 +84,7 @@ export const deviceMockupContent: Record<Locale, MockupContent> = {
     badges: { premiere: "4K Premiere", audio: "Dolby Atmos" },
     play: "Play",
     pause: "Pause",
-    vod: { image: images.seats, alt: "Rows of red cinema seats", label: "VOD Library", title: "60,000+ Movies", sub: "Updated Daily in 4K HDR" },
+    vod: { image: images.seats, alt: "Rows of red cinema seats", label: "VOD Library", title: `${CLAIMS.vod.en} Movies`, sub: "Updated Daily in 4K HDR" },
     sports: {
       image: images.pitch,
       alt: "Football player at the ball on a stadium pitch",
@@ -122,7 +123,7 @@ export const deviceMockupContent: Record<Locale, MockupContent> = {
       live: {
         image: images.space,
         alt: "Ciel étoilé se reflétant sur une eau calme",
-        eyebrow: "Télé en direct • 20 000+ chaînes",
+        eyebrow: `Télé en direct • ${CLAIMS.channels.fr} chaînes`,
         title: "Espace profond : documentaire en direct",
         meta: "En ce moment • Documentaire • 1080p / 4K • Rattrapage et guide",
         progressLabel: "Direct / HD",
@@ -132,7 +133,7 @@ export const deviceMockupContent: Record<Locale, MockupContent> = {
     badges: { premiere: "Première 4K", audio: "Dolby Atmos" },
     play: "Lecture",
     pause: "Pause",
-    vod: { image: images.seats, alt: "Rangées de sièges de cinéma rouges", label: "Vidéothèque", title: "60 000+ films", sub: "Mise à jour quotidienne en 4K HDR" },
+    vod: { image: images.seats, alt: "Rangées de sièges de cinéma rouges", label: "Vidéothèque", title: `${CLAIMS.vod.fr} films`, sub: "Mise à jour quotidienne en 4K HDR" },
     sports: {
       image: images.pitch,
       alt: "Joueur de football au ballon sur la pelouse d'un stade",
@@ -330,7 +331,7 @@ export function DeviceMockup({ locale, content = deviceMockupContent[locale], sc
                   <Image
                     key={key}
                     src={content.screens[key].image}
-                    alt={key === tab ? content.screens[key].alt : ""}
+                    alt={content.screens[key].alt}
                     aria-hidden={key !== tab}
                     fill
                     sizes="(max-width: 640px) 100vw, 640px"
